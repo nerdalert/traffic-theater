@@ -1,0 +1,39 @@
+production:
+  id: example-routing-demo
+  title: Example Routing Demo
+  output:
+    width: 1920
+    height: 1080
+    fps: 30
+    videoCodec: h264
+    audioCodec: aac
+
+browser:
+  baseUrl: http://127.0.0.1:3000
+  viewport:
+    width: 1920
+    height: 1080
+
+scenes:
+  - id: proof-agenda
+    kind: slide
+    source: slides/proof-agenda.html
+    narration: narration/proof-agenda.txt
+  - id: live-baseline
+    kind: browser
+    script: playwright/baseline.mjs
+    narration: narration/live-baseline.txt
+
+evidence:
+  required:
+    - baseline_request
+    - changed_state
+    - exact_trace
+    - recovery
+
+redaction:
+  deny:
+    - authorization
+    - cookie
+    - session_secret
+    - prompt_body

@@ -1,0 +1,10 @@
+production:
+  id: glb-ingress-consistent-hash
+  title: GLB ingress consistent hash
+  output: { width: 1920, height: 1080, fps: 30, videoCodec: h264, audioCodec: aac }
+browser: { baseUrl: http://127.0.0.1:3001, viewport: { width: 1920, height: 1080 } }
+scenes:
+  - { id: proof-agenda, kind: slide, source: slides/proof-agenda.html, narration: narration/narration.txt }
+  - { id: live-baseline-failover-recovery, kind: browser, script: playwright/record.mjs, narration: narration/narration.txt }
+evidence:
+  required: [both_healthy_edges, sticky_session, real_withdrawal, remap, recovery_rejoin, baseline_trace, failover_trace, recovery_trace]

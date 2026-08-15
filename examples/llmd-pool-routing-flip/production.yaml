@@ -1,0 +1,10 @@
+production:
+  id: llmd-pool-routing-flip
+  title: llm-d pool routing flip
+  output: { width: 1920, height: 1080, fps: 30, videoCodec: h264, audioCodec: aac }
+browser: { baseUrl: http://127.0.0.1:3000, viewport: { width: 1920, height: 1080 } }
+scenes:
+  - { id: architecture, kind: slide, source: slides/architecture.html, narration: narration/narration.txt }
+  - { id: baseline-pressure-flip, kind: browser, script: playwright/record.mjs, narration: narration/narration.txt }
+evidence:
+  required: [pool_a_pressure, metric_sample, rank_crossover, overlay_r2, serving_r2, post_flip_pool_b, exact_trace]

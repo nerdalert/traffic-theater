@@ -1,0 +1,4 @@
+This demonstration starts with the proof criteria, then shows the live system.
+The control plane and request path are separate. We will wait for the declared
+readiness barrier before measuring traffic, correlate an exact request with its
+trace, and report observed results separately from interpretation.

@@ -1,0 +1,10 @@
+{
+  "status": "not-run",
+  "notes": "Replace this manifest with evidence from the application-specific rehearsal.",
+  "gates": {
+    "readiness": false,
+    "causal_transition": false,
+    "exact_trace": false,
+    "teardown": false
+  }
+}

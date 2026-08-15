@@ -1,0 +1,14 @@
+node_modules/
+.env
+dist/
+output/
+recordings/
+*.mp4
+*.webm
+*.wav
+*.mp3
+*.mov
+evidence/runtime/
+playwright-report/
+test-results/
+
