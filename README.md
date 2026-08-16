@@ -120,3 +120,9 @@ recording patterns and sanitized source assets, not private runtime artifacts:
   Jaeger correlation.
 
 The examples were developed against the [Praxis Grid research spike](https://github.com/praxis-proxy/grid/issues/31).
+
+The following is an example output from this technique:
+
+https://github.com/user-attachments/assets/7727c5d7-8621-4c02-8003-e6e2481a33ae
+
+
