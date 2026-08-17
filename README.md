@@ -84,6 +84,31 @@ Use `OPENAI_API_KEY`, `VOICE_MODEL`, `VOICE_NAME`, `WHISPER_MODEL`,
 Prerecorded audio and captions are also supported, so the OpenAI API is not a
 mandatory dependency for reviewing or assembling an existing production.
 
+### Amazon Polly narration
+
+Amazon Polly can be used as an alternative voice generator. For example,
+Polly's male `Stephen` voice is available as an `en-US` neural voice:
+
+```bash
+aws polly synthesize-speech \
+  --voice-id Stephen \
+  --engine neural \
+  --output-format mp3 \
+  --text file://examples/my-demo/narration/narration.txt \
+  examples/my-demo/narration/polly.mp3
+
+ffmpeg -y -i examples/my-demo/narration/polly.mp3 \
+  -ar 44100 -ac 1 examples/my-demo/narration/narration.wav
+```
+
+Use the resulting `narration.wav` with the normal caption and assembly steps.
+Polly has per-request text limits, so split long narration at scene or
+paragraph boundaries, synthesize each part, and concatenate the audio before
+running Whisper. Keep the narration text unchanged when replacing a voice so
+the existing proof language and reviewable source remain stable. The AWS CLI
+uses the host's configured AWS credentials; do not place credentials in an
+example or repository file.
+
 ## Evidence and provenance
 
 Every example separates directly demonstrated behavior from configured
