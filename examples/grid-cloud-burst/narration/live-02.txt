@@ -1,0 +1,1 @@
+The topology shows east and west provider gateways, paired local inference backends, and separate Azure OpenAI and OpenAI overflow routes.

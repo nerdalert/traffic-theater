@@ -1,0 +1,1 @@
+Pressure changes runtime queue metrics without restarting simulators. Traffic continues through the accepted overlay while Grid observes the signal. After the threshold, healthy locals become existing only for new work and the external group activates.

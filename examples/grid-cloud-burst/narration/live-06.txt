@@ -1,0 +1,3 @@
+When no local Grid backend is eligible, requests move to the external group. Azure OpenAI and OpenAI are separate routes, and the request history preserves the selected provider. The Azure HTTP four twenty-nine visible here is an upstream Azure service rate limit. It is not a Praxis token-quota denial. A Praxis denial stops before routing and has no provider hop; this response carries Azure route attribution.
+
+As local backends are restored, Grid observes their health, publishes a newer overlay, and Praxis accepts the recovered candidates. New requests return to local inference without resetting application sliding-window usage.

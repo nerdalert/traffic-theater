@@ -1,0 +1,9 @@
+The provider topology supports two complementary resilience paths.
+
+Under healthy conditions, each consumer prefers its site-local inference pair, and new unbound requests are distributed across the eligible backends. If one backend fails, Grid withdraws it after health reconciliation and traffic stays on the surviving backend in that site. If an entire provider site becomes unavailable, requests use healthy Grid capacity in the other site before leaving the local fleet.
+
+External capacity is the final provider group. In this demonstration, that group contains both Azure OpenAI and OpenAI routes. Once no local provider can accept new work, Praxis selects from the accepted external group locally, without a request-time call to Grid.
+
+The provider boundary remains observable. A successful external response records the selected cloud route, and an upstream provider error remains attributed to that provider. In particular, the Azure HTTP four twenty-nine shown later is Azure's own service rate limit. It is not a Praxis quota denial.
+
+Availability and pressure remain distinct. A failed backend is withdrawn because it cannot serve. A healthy but pressured backend can remain available for existing work while being excluded from new admission. Both paths produce a new versioned overlay, while gateways continue serving from their last accepted snapshot during convergence.

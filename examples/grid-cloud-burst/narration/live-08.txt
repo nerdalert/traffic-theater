@@ -1,0 +1,1 @@
+This separates failure from pressure. Failure removes an unavailable endpoint. Pressure protects a healthy but saturated provider from new admission. In both cases, Grid computes and publishes policy asynchronously; Praxis performs request-time selection locally from the accepted snapshot. When pressure clears, admission recovers and new requests return to local backends.

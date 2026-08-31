@@ -1,0 +1,16 @@
+import fs from "node:fs/promises";
+import path from "node:path";
+import { createHash } from "node:crypto";
+import { execFile } from "node:child_process";
+import { promisify } from "node:util";
+const exec = promisify(execFile);
+const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
+const fileHash = async (file) => { const hash = createHash("sha256"); hash.update(await fs.readFile(file)); return hash.digest("hex"); };
+const probe = async (file) => JSON.parse((await exec("ffprobe", ["-v", "error", "-show_entries", "format=duration:stream=index,codec_name,width,height,r_frame_rate,channels", "-of", "json", file])).stdout);
+const audio = {};
+for (const name of ["title", "reactive-burst", "independent-policies", "resilient-failover", "soft-token-limits", "demonstration-scope", "live-01", "live-02", "live-03", "live-04", "live-05", "live-06", "live-07", "live-08", "live-09", "outro"]) audio[name] = await probe(path.join(root, "output", "audio", `${name}.wav`));
+const source = path.join(root, "source", "grid-burst-v2.1.mp4"); const final = path.join(root, "output", "grid-cloud-burst-narrated.mp4");
+const manifest = { generated_at: new Date().toISOString(), tts: { model: "tts-1-hd", voice: "alloy", slide_speed: 1, live_speeds: { "01": 1.25, "02": 1.1, "03": 1.25, "04": 1.25, "05": 1.1, "06": 1.1, "07": 1.1, "08": 1.1, "09": 1.1 } }, source: { path: "source/grid-burst-v2.1.mp4", sha256: await fileHash(source), probe: await probe(source) }, final: { path: "output/grid-cloud-burst-narrated.mp4", sha256: await fileHash(final), probe: await probe(final) }, live: { duration_seconds: 213.233, cue_starts_seconds: [0, 4, 12, 35, 44, 82, 140, 155, 185], cue_audio: audio }, captions: { path: "output/grid-cloud-burst-narrated.srt" } };
+await fs.mkdir(path.join(root, "output", "evidence"), { recursive: true });
+await fs.writeFile(path.join(root, "output", "evidence", "manifest.json"), `${JSON.stringify(manifest, null, 2)}\n`);
+console.log(JSON.stringify(manifest, null, 2));

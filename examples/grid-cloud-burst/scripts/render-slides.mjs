@@ -5,7 +5,7 @@ import { chromium } from "@playwright/test";
 
 const example = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const output = path.join(example, "output", "slides");
-const slides = ["title", "reactive-burst", "independent-policies", "soft-token-limits", "outro"];
+const slides = ["title", "reactive-burst", "independent-policies", "resilient-failover", "soft-token-limits", "demonstration-scope", "outro"];
 
 await fs.mkdir(output, { recursive: true });
 const browser = await chromium.launch({ headless: true });

@@ -1,0 +1,3 @@
+Below the topology are three independent application allocations. Each uses a sixty-token sliding window and fixed twenty-token reservation. Praxis reserves before inference, reconciles usage afterward, and Valkey shares the ledger across both gateways.
+
+Soft governance keeps an over-allocation visible while allowing the request to continue. As charges expire, capacity returns without resetting the ledger.

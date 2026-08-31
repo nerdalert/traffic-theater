@@ -1,5 +1,5 @@
-This concludes the Grid cloud-burst demonstration.
-
-We saw independent application quotas, local provider routing, queue-aware admission, external burst capacity, and recovery back to local inference providers.
+We saw independent sliding-window allocations, soft token governance, local load distribution, backend and site failover, queue-aware admission, multi-cloud overflow, and recovery back to local inference providers.
 
 Grid remains off the request hot path. It observes and publishes policy; the request gateway applies the accepted snapshot locally while shared token state remains continuous across gateways and provider changes.
+
+This concludes our demonstration of Grid regional failover, multi-cloud overflow, pressure-aware routing, and distributed token governance.

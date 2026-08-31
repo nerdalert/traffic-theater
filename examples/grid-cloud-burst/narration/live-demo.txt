@@ -1,17 +1,19 @@
-The live recording begins with the routing observability view. A client reaches east and west consumer gateways, which connect to provider gateways and local inference backends. An external-provider route is available as fallback. Green paths represent the preferred local tier.
+The live view begins with two consumer gateways serving from Grid's accepted routing snapshot. The topology contains an east and west provider gateway, two local inference backends in each site, and Azure OpenAI and OpenAI routes in the external provider group.
 
-The initial requests go on prem. They are admitted through both consumers and reach local inference providers. The history records the consumer, admission result, remaining quota, and observed route. Quota admission happens before provider routing, so a denied request stops before a provider hop.
+Below the topology are three independent application allocations. Each is a sixty-token sliding window with a fixed twenty-token reservation. Praxis reserves before inference, then reconciles against observed usage. Unused tokens are refunded, overage is recorded, and Valkey keeps the ledger shared across both consumer processes.
 
-These routes are backed by OpenTelemetry spans. The spans provide observed path, provider attribution, selection context, and serving information for the evidence shown in the UI.
+These allocations use soft governance. Crossing the allocation remains visible, but the request can continue. As older charges age out of the rolling window, capacity becomes admissible again without resetting the ledger. Routing changes do not create a second allowance, and quota recovery does not change provider policy.
 
-Below the topology are three independent application budgets. Each has its own rolling allocation, usage, remaining capacity, admitted requests, and blocked requests. Application color connects the quota card, request history, quota activity, and topology path.
+Every request row records its consumer entry, admission result, selected provider gateway, provider-local backend or external route, and HTTP result. That distinction lets us separate a pre-routing Praxis quota decision from a response returned by an upstream provider.
 
-The cards show a reservation estimate and output-token control. Each request reserves capacity, then reconciles that reservation with observed usage. The rolling-window activity shows charges and expiry. Shared distributed backend state keeps usage consistent across consumer gateways.
+The failover sequence now withdraws local inference backends. With one backend unavailable, traffic stays in the site and uses its healthy peer. When both backends in one site are unavailable, the consumer falls back to healthy Grid capacity in the other site. The gateway continues serving from its last accepted snapshot while health reconciliation publishes and loads the withdrawal revision.
 
-The governance panel highlights the soft cap. When an application exceeds its soft allocation, the request is still served and marked over allocation instead of being forcibly denied. This distributed quota can span gateways across sites, regions, and Kubernetes clusters while remaining one logical allocation.
+When no local Grid backend is eligible, requests move to the external group. Both Azure OpenAI and OpenAI routes are available, and the request history preserves the selected provider. The Azure HTTP four twenty-nine visible in this sequence is an upstream Azure service rate limit. It is not a Praxis token-quota denial. A Praxis denial stops before routing and therefore has no provider hop; the Azure response has Azure route attribution.
 
-Under normal conditions, the on-prem providers are active and the external route is dormant. Queue pressure is then introduced on the local inference-simulation providers. The observed Kubernetes inference queue rises, admission changes at the threshold, and Grid publishes a new overlay without a request-time control-plane call.
+As local backends are restored, Grid observes their health, publishes a newer overlay, and Praxis accepts the recovered candidates. New requests return to local inference without resetting any application's sliding-window usage.
 
-When local capacity cannot accept new work, the external-provider path becomes active. The request history shows the consumer, quota admission, provider gateway, external route, and endpoint, while OpenTelemetry records the selected path.
+The pressure sequence changes the simulators' runtime queue metrics without restarting their serving pods. Requests continue through the currently accepted overlay while Grid observes the new signal. Once queue pressure crosses the admission threshold, healthy local providers move to existing only for new work and the external group becomes active.
 
-Finally, pressure is removed. The queue falls, local providers become eligible again, and later requests return to the on-prem inference paths without resetting the distributed quota ledger. If token-type usage is not exposed, cost and savings remain unavailable rather than being invented.
+This separates failure from pressure. Failure removes an unavailable endpoint. Pressure protects a healthy but saturated provider from new admission. In both cases, Grid computes and publishes policy asynchronously; Praxis performs the request-time selection locally.
+
+When pressure clears, admission recovers and new requests return to local backends. The same shared token windows continue across local, regional, and cloud routes. The final explorer ties each response to its observed consumer, provider route, backend attribution, and available trace evidence.

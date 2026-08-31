@@ -1,0 +1,1 @@
+The same shared token windows continue across local, regional, and cloud routes. The final explorer ties each response to its consumer, provider route, exact backend attribution, and available trace evidence.
