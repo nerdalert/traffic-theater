@@ -148,6 +148,6 @@ The examples were developed against the [Praxis Grid research spike](https://git
 
 The following is an example output from this technique:
 
-https://github.com/user-attachments/assets/7727c5d7-8621-4c02-8003-e6e2481a33ae
+https://github.com/user-attachments/assets/ab6b3166-7ddc-4b4f-999e-b4fbeede8c7c
 
 
