@@ -1,0 +1,26 @@
+production:
+  id: grid-dynamo-signals
+  title: Grid and Dynamo Frontend signals
+  output: { width: 1920, height: 1080, fps: 30, videoCodec: h264, audioCodec: aac }
+browser:
+  baseUrl: http://127.0.0.1:4177
+  viewport: { width: 1920, height: 1080 }
+scenes:
+  - id: five-slide-introduction
+    kind: slide-deck
+    source: slides/deck.html
+    narration: narration/intro-script.md
+  - id: recorded-ui-walkthrough
+    kind: video
+    source: source/grid-dynamo-v1.mp4
+    narration: narration/ui-walkthrough-script.md
+    timeline: narration/ui-walkthrough-script.md
+evidence:
+  required:
+    - capture_source_identity
+    - frontend_readiness
+    - site_gateway_attribution
+    - pressure_and_recovery
+    - current_recording_review
+redaction:
+  deny: [authorization, cookie, session_secret, prompt_body, kubeconfig, certificate]
