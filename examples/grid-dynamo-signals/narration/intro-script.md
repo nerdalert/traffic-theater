@@ -1,4 +1,4 @@
-# Five-slide introduction narration
+# Six-slide introduction narration
 
 The reviewed source script is maintained in the Praxis Tracing demo package:
 

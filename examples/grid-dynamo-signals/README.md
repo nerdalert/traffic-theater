@@ -1,9 +1,17 @@
 # Grid × Dynamo Frontend signals
 
-This reusable package describes a five-slide introduction and a recorded UI
-walkthrough for the Dynamo Frontend signal-routing dashboard. The canonical
-dashboard and editable media sources live in
+This reusable package describes six introduction slides, a recorded UI
+walkthrough, and an exit slide for the Dynamo Frontend signal-routing
+dashboard. The canonical dashboard and editable media sources live in
 [`nerdalert/praxis-tracing/grid-dynamo-signals`](https://github.com/nerdalert/praxis-tracing/tree/main/grid-dynamo-signals).
+
+The [video](https://github.com/user-attachments/assets/932431ef-2f57-455e-b847-c6785fc46784)
+starts with all three pools ready and idle. It samples requests across Pool A,
+Pool B, and the remote pool, applies direct Mocker pressure to Pool B and the
+remote pool, and shows new Gateway requests favoring unpressured Pool A after
+Grid receives fresh Frontend active-request metrics. After pressure stops, a
+final sample reaches all three pools again. The observed shift does not imply
+equal traffic share.
 
 ## Evidence status
 
@@ -43,8 +51,9 @@ before making live claims.
 
 ## Reuse the media contract
 
-`production.yaml` declares the editable slide deck and narration source. The
-historical screen recording is deliberately omitted from Git; supply a
+`production.yaml` declares the editable slide deck, UI walkthrough, exit
+slide, and narration sources. The historical screen recording is deliberately
+omitted from Git; supply a
 recording you are authorized to use at `source/grid-dynamo-v1.mp4` before
 assembling a video. Do not treat the historical manifest as evidence for that
 new recording. Keep generated media local until it has been reviewed.

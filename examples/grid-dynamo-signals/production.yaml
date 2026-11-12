@@ -6,15 +6,21 @@ browser:
   baseUrl: http://127.0.0.1:4177
   viewport: { width: 1920, height: 1080 }
 scenes:
-  - id: five-slide-introduction
+  - id: six-slide-introduction
     kind: slide-deck
     source: slides/deck.html
+    slides: [1, 2, 3, 4, 5, 6]
     narration: narration/intro-script.md
   - id: recorded-ui-walkthrough
     kind: video
     source: source/grid-dynamo-v1.mp4
     narration: narration/ui-walkthrough-script.md
     timeline: narration/ui-walkthrough-script.md
+  - id: exit-slide
+    kind: slide-deck
+    source: slides/deck.html
+    slides: [outro]
+    narration: narration/outro-script.md
 evidence:
   required:
     - capture_source_identity
