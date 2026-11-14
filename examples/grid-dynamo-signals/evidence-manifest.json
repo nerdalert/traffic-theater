@@ -1,0 +1,37 @@
+{
+  "status": "historical",
+  "production": "grid-dynamo-signals",
+  "recording": {
+    "run_id": "20261108T214611Z",
+    "source_file": "grid-dynamo-v1.mp4",
+    "sha256": "f0fe3b6eba384db41e91790e02261e82ca026ef3b8fde7fd1cce958e93472735",
+    "duration_seconds": 93.766,
+    "repository_artifact": false
+  },
+  "qualification": {
+    "status": "historical",
+    "grid_commit": "0fc905dfae058e5c54ddebdc384e345fbfecc1a4",
+    "grid_source_state_sha256": "c7bc7a45c371ea7503dda53ef39cee65700d359921f3f9dbafaed9840ff91df2",
+    "dynamo_image": "nvcr.io/nvidia/ai-dynamo/dynamo-planner@sha256:f69ac8f2165289e0f9d06aa125fac8bda3a401b42f640235fca28b0c852b9875",
+    "current_live_qualification": false
+  },
+  "demonstrated": [
+    "three ready Frontends in the recorded run",
+    "Hub local overlay revisions and separate Site Gateway candidate snapshot",
+    "observed request attribution during pressure and after recovery"
+  ],
+  "configured": ["four active requests as a comparison reference"],
+  "inferred": [],
+  "limitations": [
+    "historical UI state is not a current deployment",
+    "Mocker responses are synthetic",
+    "does not prove GPU saturation, model quality, or weighted-share precision",
+    "does not qualify live SWIM behavior or current-source routing"
+  ],
+  "validation": {
+    "current_recording_reviewed": false,
+    "current_playwright_rehearsal": false,
+    "current_live_qualification": false,
+    "video_published": false
+  }
+}

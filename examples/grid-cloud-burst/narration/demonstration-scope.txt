@@ -1,0 +1,9 @@
+The live demonstration brings these controls together in one request flow.
+
+We begin with healthy regional balancing across two local inference backends in each provider site. We then remove individual backends to show site-local survival, remove a complete site to show regional Grid fallback, and remove all eligible local capacity to activate the Azure OpenAI and OpenAI provider group.
+
+Next, queue pressure changes admission without restarting the serving backends. Requests continue from the accepted snapshot while Grid publishes the pressure revision, then new traffic moves to external capacity and returns locally after recovery.
+
+Throughout the sequence, three shared sliding-window allocations reserve estimated tokens and reconcile actual usage under soft governance. Request rows preserve the consumer, quota decision, provider gateway, exact backend or cloud route, and HTTP result.
+
+Watch the source of each four twenty-nine. A Praxis quota denial ends before provider routing and has no provider hop. The Azure-attributed four twenty-nine is returned by Azure's upstream service.

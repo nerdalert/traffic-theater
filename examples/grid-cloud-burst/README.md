@@ -16,14 +16,16 @@ routing and quota behavior visible in the recording.
 2. **Reactive burst card** — rebalance local capacity before using external capacity.
 3. **Independent policies card** — separate admission, grouping, placement, burst
    amount, and overflow destination.
-4. **Soft token limits card** — distributed quota governance independent from routing.
-5. **Live recording** — the supplied `grid-burst-sim.mp4`, with narration aligned
+4. **Resilient failover card** — backend, site, and multi-cloud provider progression.
+5. **Soft token limits card** — distributed quota governance independent from routing.
+6. **Demonstration scope card** — the capabilities and evidence shown next.
+7. **Live recording** — the supplied `grid-burst-v2.1.mp4`, with narration aligned
    to the visible UI sequence.
-6. **Outro card** — the completed control-plane/data-plane story and the no-hot-path
+8. **Outro card** — the completed control-plane/data-plane story and the no-hot-path
    control-plane property.
 
 The presentation has a one-second silent lead-in and one-second silent tail. The
-generated narration is rendered with the `tts-1` speech model and `alloy` voice.
+generated narration is rendered with the `tts-1-hd` speech model and `alloy` voice.
 
 ## Architecture shown
 
@@ -91,13 +93,18 @@ The final artifact is written to `output/grid-cloud-burst-narrated.mp4`.
 For a reusable starting point, see [prompts/create-demo.md](prompts/create-demo.md).
 
 Generated media is ignored by the repository's media rules. The source recording
-must
-be supplied at `source/grid-burst-sim.mp4` before running the assembly scripts.
+must be supplied at `source/grid-burst-v2.1.mp4` before running the assembly scripts.
 
 ## Source recording
 
-The source recording is kept at `source/grid-burst-sim.mp4`. It is intentionally
+The source recording is kept at `source/grid-burst-v2.1.mp4`. It is intentionally
 treated as the live-demo segment; the assembly script does not alter its content.
+
+The source is 213.233 seconds. Live narration must follow the bounded cue windows
+in [narration/live-demo-timeline.md](narration/live-demo-timeline.md). This includes
+an explicit distinction between a Praxis quota denial, which has no provider hop,
+and the Azure-attributed HTTP 429 in the recording, which is an upstream Azure
+service rate limit.
 
 ## Validation
 
@@ -110,11 +117,9 @@ The current local validation passed:
 
 - Playwright rendered and reviewed all five cards and ten timestamps in the final
   video at 1920×1080.
-- Source recording duration: 122.333 seconds.
-- Live narration duration: 121.369 seconds, leaving a controlled cushion before
-  the
-  recovery segment ends.
-- Final presentation duration: 462.553 seconds.
+- Source recording duration target: 213.233 seconds.
+- Live narration is assembled from timestamped cues and must not cross visible
+  action boundaries.
 - The final file contains H.264 video and stereo AAC audio.
 - The measured lead-in silence is approximately one second and the outro tail is
   approximately one second or longer.

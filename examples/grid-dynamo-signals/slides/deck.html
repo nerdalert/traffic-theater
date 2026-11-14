@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Grid × Dynamo — revised demo slides</title>
+<style>
+:root {
+  --bg: #ffffff;
+  --panel: #ffffff;
+  --panel2: #f5f5f5;
+  --line: #c8cdd0;
+  --text: #151515;
+  --muted: #4b4f52;
+  --red: #EE0000;
+  --red-ink: #a00000;
+  --cyan: #4f5961;
+  --green: #326b45;
+  --amber: #825700;
+  --mono: "Cascadia Code", Consolas, monospace;
+  --sans: Inter, "Segoe UI", Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #eceff1; color: var(--text); font-family: var(--sans); }
+body { display: grid; gap: 32px; justify-content: center; padding: 24px; }
+.slide {
+  position: relative; width: 1600px; height: 900px; overflow: hidden;
+  padding: 62px 82px 145px; background: #fff; border: 1px solid #c8cdd0;
+}
+.slide:before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 8px; background: var(--red); }
+.head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 36px; }
+.brand { color: #222; font: 700 17px var(--mono); letter-spacing: .13em; }
+.brand b { color: var(--red); }
+.num { color: #555b60; font: 13px var(--mono); letter-spacing: .13em; }
+.eyebrow { color: var(--red-ink); font: 700 14px var(--mono); letter-spacing: .17em; text-transform: uppercase; }
+.slide h1 { margin: 11px 0 18px; color: #151515; font-size: 55px; line-height: 1.08; letter-spacing: -.045em; }
+.lead { max-width: 1350px; margin: 0; color: var(--muted); font-size: 23px; line-height: 1.43; }
+.content { margin-top: 38px; }
+.node {
+  min-width: 0; padding: 24px; border: 1px solid var(--line); border-radius: 17px;
+  background: var(--panel); box-shadow: 0 2px 8px rgba(21, 21, 21, .055);
+}
+.node h2, .node h3 { margin: 0 0 11px; color: #222; font-size: 23px; }
+.node p { margin: 0; color: var(--muted); font-size: 18px; line-height: 1.42; }
+.tag {
+  display: inline-block; padding: 7px 10px; border: 1px solid #b9bec2; border-radius: 7px;
+  background: #f5f5f5; color: #333; font: 14px var(--mono);
+}
+.tag.green { border-color: #84a88f; background: #f0f6f1; color: #285b39; }
+.tag.cyan { border-color: #e6a3a3; background: #fff3f3; color: var(--red-ink); }
+.tag.amber { border-color: #c5a768; background: #fff8e8; color: #704900; }
+.arrow { align-self: center; color: var(--red); text-align: center; font: 36px var(--mono); }
+.row { display: grid; align-items: stretch; gap: 15px; }
+.row.three { grid-template-columns: 1fr 55px 1fr 55px 1fr; }
+.row.four { grid-template-columns: 1fr 44px 1fr 44px 1fr 44px 1fr; }
+.row.two { grid-template-columns: 1fr 1fr; gap: 22px; }
+.node.accent-cyan { border-color: #d99595; border-top: 3px solid var(--red); }
+.node.accent-green { border-color: #94ad9b; border-top: 3px solid #477a55; }
+.node.accent-amber { border-color: #c6ae7c; border-top: 3px solid #9a6b12; }
+.note {
+  margin-top: 24px; padding: 18px 22px; border-left: 5px solid var(--red);
+  background: #fff2f2; color: #292929; font-size: 18px; line-height: 1.4;
+}
+.caption-safe {
+  position: absolute; inset: auto 0 0; display: block; height: 200px; padding: 0;
+  border-top: 4px solid var(--red); background: #ffffff; color: transparent; font-size: 0;
+}
+.caption-safe > * { visibility: hidden !important; }
+.hero { display: grid; grid-template-columns: 1.15fr .85fr; gap: 22px; }
+.hero .node { min-height: 318px; }
+.hero .node h2 { font-size: 29px; }
+.diagram { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 37px; }
+.diagram .tag { padding: 14px 18px; font-size: 17px; }
+.diagram .arrow { font-size: 31px; }
+.list { display: grid; gap: 14px; }
+.list .node { min-height: 120px; }
+.list .node h3 { margin-bottom: 6px; font-size: 20px; }
+.list .node p { font-size: 17px; }
+.buckets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.bucket { min-height: 270px; }
+.bucket .big { display: block; margin-bottom: 16px; color: var(--cyan); font: 700 17px var(--mono); }
+.bucket h2 { font-size: 25px; }
+.bucket .examples { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.framework { display: grid; grid-template-columns: 1fr 75px 1fr; gap: 18px; align-items: center; }
+.framework .node { min-height: 300px; }
+.metric-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 17px; }
+.metric { padding: 16px; border: 1px solid #d2d5d7; border-radius: 9px; background: #f5f5f5; }
+.metric b { display: block; margin-bottom: 5px; color: #262626; font: 700 16px var(--mono); }
+.metric span { color: #4b4f52; font-size: 15px; }
+.sites { display: grid; grid-template-columns: 1.25fr .8fr; gap: 22px; }
+.site { padding: 23px; border: 2px dashed #aeb4b8; border-radius: 18px; background: #f7f7f7; }
+.site h2 { margin: 0 0 21px; color: var(--red-ink); font: 700 17px var(--mono); letter-spacing: .09em; }
+.site .inner { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+.site .node { min-height: 160px; }
+.site.remote h2 { color: #326b45; }
+.site.remote .inner { grid-template-columns: 1fr; }
+.sequence { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; }
+.sequence .node { min-height: 251px; }
+.sequence .numstep { margin-bottom: 15px; color: var(--red-ink); font: 700 16px var(--mono); }
+.sequence h2 { font-size: 22px; }
+.links { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 30px; }
+.link { color: var(--red-ink); font: 18px var(--mono); word-break: break-word; }
+.outro .content { margin-top: 46px; }
+.outro .lead { font-size: 25px; }
+.slide[data-slide="3"] .content { margin-top: 41px; }
+.slide[data-slide="6"] .content { margin-top: 46px; }
+</style>
+</head>
+<body>
+<section class="slide" data-slide="1">
+ <div class="head"><div class="brand">PRAXIS <b>/</b> GRID</div><div class="num">01 / 06</div></div>
+ <div class="eyebrow">Start with the routing problem</div>
+ <h1>One model endpoint. Many serving pools.</h1>
+ <p class="lead">Grid keeps a current view of providers across sites, applies routing policy, and gives the Gateway a versioned choice for the next request.</p>
+ <div class="content hero">
+  <div class="node accent-cyan"><h2>What Grid does</h2><p>Observes provider inventory, eligibility, and supported serving signals. Computes candidates and distributes routing state.</p><div class="diagram"><span class="tag cyan">client request</span><span class="arrow">→</span><span class="tag green">Praxis Gateway</span><span class="arrow">→</span><span class="tag amber">selected pool</span></div></div>
+  <div class="node"><h2>Why it matters</h2><p>A model can exist in several pools. The best place for the next request can change as availability, pressure, and policy change.</p><div class="note">The Gateway reads accepted state locally; it does not scrape a model on every request.</div></div>
+ </div>
+ <div class="caption-safe"><span><strong>Grid:</strong> provider state → policy → versioned route</span><span>PRAXIS / GRID</span></div>
+</section>
+<section class="slide" data-slide="2">
+ <div class="head"><div class="brand">PRAXIS <b>/</b> GRID</div><div class="num">02 / 06</div></div>
+ <div class="eyebrow">Control plane and peer membership</div>
+ <h1>Operators keep the map current.</h1>
+ <p class="lead">Grid operators reconcile providers, trust, and observations. Peers exchange site state; Gateways serve requests from accepted routing snapshots.</p>
+ <div class="content row three">
+  <div class="node accent-green"><h2>Grid operators</h2><p>Watch provider resources, check freshness and readiness, compute candidate state, and publish revisions.</p><div class="tag green" style="margin-top:25px">reconciliation</div></div><div class="arrow">→</div>
+  <div class="node accent-cyan"><h2>Peer membership</h2><p>SWIM can discover peers and share membership. Declared peers with secure polling are another mode.</p><div class="tag cyan" style="margin-top:25px">site exchange</div></div><div class="arrow">→</div>
+  <div class="node accent-amber"><h2>Praxis Gateways</h2><p>Read current routing state and send each new request to an eligible destination.</p><div class="tag amber" style="margin-top:25px">request path</div></div>
+ </div>
+ <div class="note">This recording uses declared peers and secure signal polling. Live SWIM is part of Grid's architecture, but is not demonstrated here.</div>
+ <div class="caption-safe"><span><strong>Recorded mode:</strong> declared peers + secure polling</span><span>SWIM NOT SHOWN</span></div>
+</section>
+<section class="slide" data-slide="3">
+ <div class="head"><div class="brand">PRAXIS <b>/</b> GRID</div><div class="num">03 / 06</div></div>
+ <div class="eyebrow">How Praxis gets a routing decision</div>
+ <h1>Three buckets shape the next choice.</h1>
+ <p class="lead">Grid supplies candidate state; Praxis serves the request. Different inputs have different jobs and are used only when configured and comparable.</p>
+ <div class="content buckets">
+  <div class="node bucket accent-green"><span class="big">01 / ELIGIBILITY</span><h2>Can this pool serve?</h2><p>Hard gates and current state determine whether a candidate may be selected.</p><div class="examples"><span class="tag green">readiness</span><span class="tag green">health</span><span class="tag green">trust</span><span class="tag green">freshness</span></div></div>
+  <div class="node bucket accent-amber"><span class="big" style="color:var(--amber)">02 / PRESSURE</span><h2>How busy is it?</h2><p>Supported measurements influence score or rank after eligibility.</p><div class="examples"><span class="tag amber">queue depth</span><span class="tag amber">KV-cache</span><span class="tag amber">active requests</span></div></div>
+  <div class="node bucket accent-cyan"><span class="big">03 / POLICY</span><h2>Where should it go?</h2><p>Deployment intent and request context shape the viable selection group.</p><div class="examples"><span class="tag cyan">region</span><span class="tag cyan">locality</span><span class="tag cyan">affinity</span><span class="tag cyan">capacity</span></div></div>
+ </div>
+ <div class="caption-safe"><span><strong>Examples, not simultaneous demo claims.</strong> The recording exercises Dynamo readiness and active requests.</span><span>PRAXIS / GRID</span></div>
+</section>
+<section class="slide" data-slide="4">
+ <div class="head"><div class="brand">PRAXIS <b>/</b> GRID</div><div class="num">04 / 06</div></div>
+ <div class="eyebrow">A pluggable serving framework</div>
+ <h1>llm-d: choose a worker inside a pool.</h1>
+ <p class="lead">llm-d's Endpoint Picker, or EPP, selects a worker. Its pool observations can also inform Grid's site or pool selection.</p>
+ <div class="content framework">
+  <div class="node accent-cyan"><h2>Grid → llm-d pool</h2><p>Grid chooses an eligible pool or site using configured policy and fresh observations.</p><div class="diagram"><span class="tag cyan">Grid route</span><span class="arrow">→</span><span class="tag green">EPP</span></div></div><div class="arrow">→</div>
+  <div class="node accent-green"><h2>EPP → model worker</h2><p>Examples of llm-d/EPP observations:</p><div class="metric-grid"><div class="metric"><b>waiting requests</b><span>queue pressure</span></div><div class="metric"><b>KV-cache use</b><span>memory pressure</span></div><div class="metric"><b>endpoint ready</b><span>eligibility</span></div><div class="metric"><b>worker choice</b><span>within-pool routing</span></div></div></div>
+ </div>
+ <div class="note">llm-d explains the swappable framework contract. The upcoming recording runs Dynamo Frontend + Mocker, not llm-d.</div>
+ <div class="caption-safe"><span><strong>llm-d:</strong> EPP worker selection and pool signals</span><span>NOT DEPLOYED IN THIS RECORDING</span></div>
+</section>
+<section class="slide" data-slide="5">
+ <div class="head"><div class="brand">PRAXIS <b>/</b> GRID</div><div class="num">05 / 06</div></div>
+ <div class="eyebrow">The framework in this recording</div>
+ <h1>A pool can be ready and still be busy.</h1>
+ <p class="lead">Each Dynamo pool has its own Frontend and Mocker. Readiness and activity answer different questions.</p>
+ <div class="content row two">
+  <div class="node accent-green"><h2>Can it serve this model?</h2><p><span class="tag green">dynamo_frontend_model_ready{model}</span></p><p style="margin-top:18px">A model-scoped readiness signal. Ready does not mean idle.</p></div>
+  <div class="node accent-amber"><h2>How much work is active?</h2><p><span class="tag amber">dynamo_frontend_active_requests</span></p><p style="margin-top:18px">Frontend-wide active work. The demo gives each Frontend one model and compares it with a declared reference of four.</p></div>
+ </div>
+ <div class="note">Dynamo stage gauges provide extra processing detail. They are not llm-d queues, KV-cache utilization, measured capacity, or GPU saturation. Mocker returns synthetic responses.</div>
+ <div class="caption-safe"><span><strong>Real metrics:</strong> model readiness + active requests. <strong>Synthetic inference:</strong> Mocker.</span><span>DYNAMO FRONTEND</span></div>
+</section>
+<section class="slide" data-slide="6">
+ <div class="head"><div class="brand">PRAXIS <b>/</b> GRID</div><div class="num">06 / 06</div></div>
+ <div class="eyebrow">What the next 94 seconds will show</div>
+ <h1>Baseline → pressure → route shift → recovery.</h1>
+ <p class="lead">Two local pools and one remote pool. Watch Frontend metrics, Grid scores, Gateway revisions, and attributed requests.</p>
+ <div class="content sequence">
+  <div class="node accent-green"><div class="numstep">01 / BASELINE</div><h2>No pressure</h2><p>Send requests; observe all three pools receiving traffic.</p></div>
+  <div class="node accent-amber"><div class="numstep">02 / PRESSURE</div><h2>Pool B + remote</h2><p>Direct Mocker work raises both Frontends' active-request metrics.</p></div>
+  <div class="node accent-cyan"><div class="numstep">03 / ROUTE</div><h2>Pool A favored</h2><p>Fresh Grid state and new requests show the unpressured route.</p></div>
+  <div class="node accent-green"><div class="numstep">04 / RECOVERY</div><h2>Release + resample</h2><p>Metrics return to zero; a new sample reaches all three pools again.</p></div>
+ </div>
+ <div class="note">Traffic is observed across pools after recovery. This is not an equal-share or weighted-share precision test.</div>
+ <div class="caption-safe"><span><strong>Proof path:</strong> Frontend metric → Grid score → Gateway revision → attributed request</span><span>DEMO NEXT</span></div>
+</section>
+<section class="slide outro" data-slide="outro">
+ <div class="head"><div class="brand">PRAXIS <b>/</b> GRID</div><div class="num">THANKS FOR WATCHING</div></div>
+ <div class="eyebrow">One routing interface, multiple serving frameworks</div>
+ <h1>The pool behind the route can change.</h1>
+ <p class="lead">This recording used Dynamo Frontend signals. A deployment can instead use llm-d and EPP signals when its adapter, model route, and policy match. Grid keeps the routing contract; signal semantics stay explicit.</p>
+ <div class="content row two">
+  <div class="node accent-cyan"><h2>Explore the projects</h2><div class="links"><span class="link">github.com/praxis-proxy/grid</span><span class="link">github.com/praxis-proxy/ai</span><span class="link">github.com/praxis-proxy/praxis</span><span class="link">github.com/praxis-proxy</span></div></div>
+  <div class="node accent-green"><h2>What this demo proved</h2><p>A fresh serving signal changed Grid's decision, the Gateway consumed current routing state, and attributed requests followed the shift and recovery.</p><div class="note">Thanks for watching.</div></div>
+ </div>
+ <div class="caption-safe"><span><strong>Framework choice:</strong> Dynamo or llm-d, with a compatible Grid adapter and policy.</span><span>PRAXIS / GRID</span></div>
+</section>
+</body>
+</html>

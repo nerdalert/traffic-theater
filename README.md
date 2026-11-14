@@ -143,6 +143,9 @@ recording patterns and sanitized source assets, not private runtime artifacts:
 - [GLB ingress consistent hash](examples/glb-ingress-consistent-hash/)
   — session-keyed ingress placement, withdrawal remapping, recovery, and exact
   Jaeger correlation.
+- [Grid × Dynamo Frontend signals](examples/grid-dynamo-signals/)
+  — an editable five-slide introduction, historical UI narration, and a
+  read-only Playwright scope check.
 
 The examples were developed against the [Praxis Grid research spike](https://github.com/praxis-proxy/grid/issues/31).
 

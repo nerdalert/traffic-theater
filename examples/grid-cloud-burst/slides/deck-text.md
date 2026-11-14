@@ -65,7 +65,17 @@ Result:
 
 **Grid computes policy → the request gateway executes final weights locally.**
 
-## Slide 4 — Soft token limits and burst routing
+## Slide 4 — Resilient failover and multi-cloud overflow
+
+- Healthy requests round-robin across site-local inference backends
+- One failed backend leaves traffic on its healthy site-local peer
+- Loss of a provider site falls back to healthy Grid capacity in the other site
+- Azure OpenAI and OpenAI form the final external provider group
+- Provider-returned errors remain attributed to the selected cloud route
+- Failure withdrawal and pressure admission are distinct policies
+- Grid publishes each state change; gateways select from accepted snapshots locally
+
+## Slide 5 — Soft token limits and burst routing
 
 ```text
 Request
@@ -98,3 +108,14 @@ Actual usage reconciled
 - Recovery returns traffic locally
 - Token policy changes do not reset routing
 - Routing changes do not reset token usage
+
+## Slide 6 — What the live demonstration shows
+
+- Healthy regional balancing across four local inference backends
+- Site-local failover, followed by cross-site Grid fallback
+- Azure OpenAI and OpenAI as a multi-cloud overflow group
+- Queue-pressure admission and deterministic recovery
+- Shared sixty-second sliding windows with soft allocation status
+- Reservation, actual-usage reconciliation, refunds, and overage
+- Request-level consumer, provider gateway, backend, cloud-route, and HTTP evidence
+- Explicit distinction between Praxis quota denial and an Azure upstream 429

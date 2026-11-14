@@ -1,0 +1,1 @@
+Each row records the consumer, admission, provider gateway, exact backend or external route, and HTTP result. This separates quota denial from an upstream response.
