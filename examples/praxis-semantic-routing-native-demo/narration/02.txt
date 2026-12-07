@@ -1,0 +1,4 @@
+Follow-up questions often depend on earlier messages.
+The final question in the factual and proof examples is identical.
+The supplied full history changes what the classifier sees and changes the selected model.
+The gateway uses history included in the current request; it does not retrieve a saved conversation.

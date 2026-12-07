@@ -1,0 +1,4 @@
+For administrator-enabled auto-route, the native Praxis service is the default classifier.
+The optional L L M D adapter remains available when an operator selects it explicitly.
+Both adapters feed the same Praxis selection policy.
+The native Kubernetes inventory contained no llm-d components, and neither classifier handles generation traffic.

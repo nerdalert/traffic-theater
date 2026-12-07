@@ -1,0 +1,4 @@
+Local capacity can reduce paid inference charges when the smaller model is adequate.
+A capable specialist can be reserved for work that fits its strengths and data rules.
+A frontier model can be used when it materially improves a difficult task.
+Savings depend on model quality, utilization, pricing, network latency, classification overhead, and workload.

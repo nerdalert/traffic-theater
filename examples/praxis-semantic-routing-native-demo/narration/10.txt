@@ -1,0 +1,4 @@
+Replay request: Math proof · full history.
+The exact same final user message now follows turns that establish an induction proof.
+REASONING ranked first at 0.98690540 cosine similarity, and Praxis sent Qwen three one point seven B.
+The backend receipt confirms the thirty-two token output cap; this classifier call took 72.10 milliseconds.

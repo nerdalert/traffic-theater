@@ -1,0 +1,4 @@
+Operators configure which models may serve each tier.
+Routine requests can run on an on-premises model when it meets the quality target.
+Harder requests can use an approved off-premises frontier model, such as OpenAI or Anthropic, when policy permits the data disclosure.
+The example tiers are policy choices, not a requirement to route sensitive requests externally.

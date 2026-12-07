@@ -1,0 +1,4 @@
+Replay request: Factual question · full history.
+The classifier ranked MEDIUM first with a cosine similarity of 0.91482407.
+Praxis sent Qwen three zero point six B, and the backend receipt confirms an output cap of thirty-two tokens.
+The classifier call took 31.43 milliseconds in this Kubernetes run.

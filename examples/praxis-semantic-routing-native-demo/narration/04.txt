@@ -1,0 +1,4 @@
+Praxis authenticates the request and authorizes disclosure before calling the classifier.
+The native service returns ranked complexity evidence, not a model-selection command.
+Praxis applies model policy, commits the effective model, and routes to an eligible backend.
+The qualified chain records the model and output cap received by the backend.

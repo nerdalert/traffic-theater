@@ -1,0 +1,4 @@
+The replay shows that supplied conversation history can change the model received by the backend.
+The optional L L M D adapter remains separate from the default native deployment.
+Production authorization and generation quality still need independent qualification on real workloads.
+The Streaming response scene shows progressive delivery, with the first client event at 92.72 milliseconds and the terminal event at 232.86 milliseconds.

@@ -1,0 +1,4 @@
+The native classifier uses a Mini L M encoder to represent the supported message history.
+It compares that representation with labeled complexity anchors using cosine similarity.
+The recorded numbers are similarity scores, not probabilities.
+The model artifact, tokenizer, taxonomy, and runtime image are pinned in the evidence.

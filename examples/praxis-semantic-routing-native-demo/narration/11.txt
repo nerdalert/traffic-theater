@@ -1,0 +1,4 @@
+Replay request: Math proof · final message only.
+The earlier proof turns are absent from this deliberately constructed request.
+MEDIUM ranked first at 0.97860014, and the backend received Qwen three zero point six B with a thirty-two token cap.
+This comparison shows different classifier inputs and routes; it does not measure answer quality.

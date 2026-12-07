@@ -1,0 +1,17 @@
+This dashboard is a recorded Kubernetes replay with a real native classifier and simulated generation.
+Replay request reads saved evidence locally. It sends no inference traffic.
+Select Factual question · full history, then click Replay request.
+[[CLICK: Factual question · full history]]
+MEDIUM leads the ranking. The small V C R receipt confirms Qwen three zero point six B and a thirty-two token cap.
+Now select Math proof · full history. The exact final user message stays the same. Click Replay request.
+[[CLICK: Math proof · full history]]
+REASONING leads, and the large V C R receipt confirms Qwen three one point seven B.
+Select Math proof · final message only and click Replay request. Earlier proof turns are absent from this constructed input.
+[[CLICK: Math proof · final message only]]
+MEDIUM leads again, and the small model is received. This demonstrates routing from different input context, not model answer quality.
+Finally select Streaming response and click Replay request.
+[[CLICK: Streaming response]]
+The client received its first event at 92.72 milliseconds and its terminal event at 232.86 milliseconds. The backend recorded data at 61.45 milliseconds and D O N E at 201.64 milliseconds.
+Finish by clicking Reset requests.
+[[CLICK: Reset requests]]
+The ledger clears locally. No inference traffic was sent during the replay.

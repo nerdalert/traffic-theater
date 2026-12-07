@@ -1,0 +1,3 @@
+Today I’ll show how Praxis selects a model using the meaning and history of a chat request.
+This replay uses a real native classifier running in Kubernetes and simulated generation backends.
+Automatic selection is an administrator choice. Ordinary explicit-model requests bypass classification.

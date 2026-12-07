@@ -1,0 +1,4 @@
+Praxis preserves a valid explicit model by default.
+An administrator can enable auto-route on a dedicated pilot listener.
+On that listener, policy may replace a valid client model with another eligible model.
+The application still sends ordinary Chat Completions messages, and the gateway does not create conversation state.
