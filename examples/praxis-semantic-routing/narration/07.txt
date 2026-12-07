@@ -1,0 +1,1 @@
+Now let's compare the lookup and proof. Watch the earlier context, then the ranking and backend receipt. We'll remove the proof history while keeping the final words the same. Then we'll look at the separate streaming proof.

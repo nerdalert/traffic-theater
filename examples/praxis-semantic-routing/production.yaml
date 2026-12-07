@@ -1,0 +1,18 @@
+production:
+  id: praxis-semantic-routing
+  title: Praxis semantic routing with ordered history
+  output: {width: 1920, height: 1080, fps: 30, videoCodec: h264, audioCodec: aac}
+browser: {baseUrl: 'http://127.0.0.1:4183', viewport: {width: 1440, height: 900}}
+scenes:
+  - {id: intro-01, kind: slide, source: slides/slide-01.html, narration: narration/01.txt}
+  - {id: intro-02, kind: slide, source: slides/slide-02.html, narration: narration/02.txt}
+  - {id: intro-03, kind: slide, source: slides/slide-03.html, narration: narration/03.txt}
+  - {id: intro-04, kind: slide, source: slides/slide-04.html, narration: narration/04.txt}
+  - {id: intro-05, kind: slide, source: slides/slide-05.html, narration: narration/05.txt}
+  - {id: intro-06, kind: slide, source: slides/slide-06.html, narration: narration/06.txt}
+  - {id: intro-07, kind: slide, source: slides/slide-07.html, narration: narration/07.txt}
+  - {id: recorded-kind-walkthrough, kind: browser, script: playwright/rehearse.mjs, narration: narration/dashboard.txt}
+evidence:
+  required: [source_lock, ordered_history_pair, latest_turn_comparison, classifier_ranks, exact_backend_receipt, progressive_sse, replay_disclosure]
+redaction:
+  deny: [authorization, cookie, session_secret, kubeconfig, private_key, prompt_body]

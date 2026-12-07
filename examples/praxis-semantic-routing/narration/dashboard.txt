@@ -1,0 +1,7 @@
+The dashboard is replaying the final trusted pilot run in Kind. Choose Fact lookup, Full, and click Replay request. The leading label is Medium, and the receipt shows the smaller simulated model.
+
+Select Proof, Full, and start the next request. The last user message is unchanged. Earlier turns now set up a proof by induction. Reasoning ranks first, and the backend receipt shows the larger model. Operators choose the models for each tier in the Praxis routing configuration. You can run routine requests on premises and send harder requests to an off-premises frontier model. That can reduce costs if the smaller model meets the quality bar.
+
+Now replay Proof, latest turn. The earlier proof turns are removed. Medium ranks first again, and the receipt shows the smaller model. For these examples, the history changed the route.
+
+Finally, replay Streaming proof. Look at the request receipt and compare the first event at about seventy-one milliseconds with the terminal event at about two hundred ten. This is a separate request. It demonstrates progressive delivery from the simulated backend through Praxis. These receipts establish routing and streaming. Whether choosing the larger model improves the answer is a separate experiment.

@@ -1,0 +1,1 @@
+Praxis authenticates the caller, checks whether the history may be disclosed, and determines which models are eligible. The classifier ranks the complexity of the conversation. Praxis applies the routing policy, commits the selected model in the actual request body, and sends the request to the chosen backend.

@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Praxis · Semantic routing</title><link rel="stylesheet" href="deck.css"></head><body><section class="slide" data-slide="1">
+<div class="mast"><strong>PRAXIS <b>/</b> SEMANTIC ROUTING</strong><span>01 / 07</span></div>
+<p class="label">Why route on history?</p><h1>Same last turn. Different work.</h1>
+<div class="diagram" style="--cards:2"><article><p>Earlier turns</p><h2>A factual lookup</h2><div>The final user turn asks for the answer.</div></article><article><p>Earlier turns</p><h2>An induction proof</h2><div>The same final turn now asks for formal reasoning.</div></article></div>
+<p class="takeaway">One stateless Chat Completions request carries the ordered conversation.</p></section>
+<section class="slide" data-slide="2">
+<div class="mast"><strong>PRAXIS <b>/</b> SEMANTIC ROUTING</strong><span>02 / 07</span></div>
+<p class="label">Architecture</p><h1>Praxis owns the model choice.</h1>
+<div class="diagram" style="--cards:3"><article><p>Ingress</p><h2>Praxis</h2><div>Authenticate the caller and check disclosure and model eligibility.</div></article><article><p>Evidence</p><h2>Complexity classifier</h2><div>Rank the conversation and return evidence to Praxis.</div></article><article><p>Dispatch</p><h2>Praxis → backend</h2><div>Commit the eligible logical model and forward the actual JSON.</div></article></div>
+<p class="takeaway">The classifier supplies evidence. The gateway applies policy and owns inference dispatch.</p></section>
+<section class="slide" data-slide="3">
+<div class="mast"><strong>PRAXIS <b>/</b> SEMANTIC ROUTING</strong><span>03 / 07</span></div>
+<p class="label">Classifier</p><h1>A small encoder supplies the signal.</h1>
+<div class="diagram" style="--cards:3"><article><p>Encode</p><h2>MiniLM / BERT</h2><div>The pinned llm-d model embeds the ordered text in 384 dimensions.</div></article><article><p>Compare</p><h2>Labeled anchors</h2><div>Cosine similarities rank SIMPLE, MEDIUM, COMPLEX and REASONING.</div></article><article><p>Constrain</p><h2>256 token IDs</h2><div>The tested profile counts role framing and rejects 257 before classifier contact.</div></article></div>
+<p class="takeaway">Cosine scores measure similarity. Model choice remains a separate policy decision.</p></section>
+<section class="slide" data-slide="4">
+<div class="mast"><strong>PRAXIS <b>/</b> SEMANTIC ROUTING</strong><span>04 / 07</span></div>
+<p class="label">Routing modes</p><h1>Automatic selection is an opt-in.</h1>
+<div class="diagram" style="--cards:3"><article><p>Ordinary listener</p><h2>Client-selected model</h2><div>Existing explicit routing and streaming. Zero classifier calls.</div></article><article><p>Pilot listener</p><h2>Admin-enabled auto routing</h2><div>An eligible request can override a supplied model.</div></article><article><p>Rollback</p><h2>Restore explicit routing</h2><div>New requests use the active explicit configuration.</div></article></div>
+<p class="takeaway">Operators configure model tiers. Use on-premises models for routine work and reserve off-premises frontier models for harder requests.</p></section>
+<section class="slide" data-slide="5">
+<div class="mast"><strong>PRAXIS <b>/</b> SEMANTIC ROUTING</strong><span>05 / 07</span></div>
+<p class="label">Evidence</p><h1>Follow the decision to the backend.</h1>
+<div class="diagram" style="--cards:3"><article><p>Signal</p><h2>Rank and classifier time</h2><div>Compare the FULL-history paths to a latest-turn baseline.</div></article><article><p>Dispatch</p><h2>Correlated request receipt</h2><div>Verify selected model, native request path and output cap.</div></article><article><p>Response</p><h2>Progressive SSE</h2><div>A separate streamed request records first and terminal events.</div></article></div>
+<p class="takeaway">The demo UI shows recorded Kind evidence and identifies every replay as historical.</p></section>
+<section class="slide" data-slide="6">
+<div class="mast"><strong>PRAXIS <b>/</b> SEMANTIC ROUTING</strong><span>06 / 07</span></div>
+<p class="label">Qualification and next experiment</p><h1>A routing result is only the first proof.</h1>
+<div class="diagram" style="--cards:3"><article><p>Recorded Kind</p><h2>6/6 vs. 3/6</h2><div>Expected routes for FULL versus latest-turn text on six synthetic examples.</div></article><article><p>Offline challengers</p><h2>Trained heads</h2><div>Compare a four-label head and a binary triage head with the pinned anchor model.</div></article><article><p>Model utility</p><h2>Run both real models</h2><div>Measure answer quality, latency, and total cost across on-premises and off-premises models.</div></article></div>
+<p class="takeaway">VCR receipts prove dispatch and streaming. Production trust and model utility remain open.</p></section>
+<section class="slide" data-slide="7">
+<div class="mast"><strong>PRAXIS <b>/</b> SEMANTIC ROUTING</strong><span>07 / 07</span></div>
+<p class="label">Demo walkthrough</p><h1>Compare three decisions and one stream.</h1>
+<div class="diagram" style="--cards:3"><article><p>Compare</p><h2>Fact lookup → proof</h2><div>The final words stay fixed while earlier turns change.</div></article><article><p>Isolate</p><h2>Proof → latest turn</h2><div>Remove earlier history and inspect the changed rank and backend.</div></article><article><p>Verify</p><h2>Open streaming proof</h2><div>Read the exact model receipt and progressive event timing.</div></article></div>
+<p class="takeaway">Start the evidence replay dashboard after this slide.</p></section></body></html>

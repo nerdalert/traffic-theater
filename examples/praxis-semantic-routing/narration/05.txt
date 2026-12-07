@@ -1,0 +1,1 @@
+We follow the evidence all the way to a backend receipt. The dashboard shows the classifier ranking and the model and output limit that the backend actually received. A separate streamed request shows the first server-sent event arriving before the terminal event. Each scene uses recorded evidence from the same Kind run.

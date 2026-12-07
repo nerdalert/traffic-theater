@@ -1,0 +1,1 @@
+The recorded run uses the first version of the L L M D complexity classifier. Its Mini L M encoder is based on BERT. It embeds the ordered conversation and compares that vector with labeled examples, called anchors. Scores are cosine similarities. The tested profile accepts two hundred fifty-six tokenizer IDs, including role framing.
